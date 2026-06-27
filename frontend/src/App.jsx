@@ -1,6 +1,14 @@
 import { useState, useEffect } from 'react';
-import Login from './Login';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster, toast } from 'react-hot-toast';
+
+import Login from './Login';
+import Layout from './components/Layout';
+import Dashboard from './pages/Dashboard';
+import GeneralMasters from './pages/masters/GeneralMasters';
+
+const OverviewPlaceholder = () => <div className="p-8 text-center text-slate-500">Master Configuration Overview (Coming Soon)</div>;
+const LocationPlaceholder = () => <div className="p-8 text-center text-slate-500">Location Master (Coming Soon)</div>;
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -14,7 +22,7 @@ function App() {
   const checkAuthStatus = async () => {
     try {
       const response = await fetch('http://localhost:5000/api/auth/me', {
-        credentials: 'include' // Important for sending cookies
+        credentials: 'include'
       });
       
       if (response.ok) {
@@ -34,19 +42,9 @@ function App() {
     }
   };
 
-  const handleLogout = async () => {
-    const loadingToast = toast.loading('Logging out...');
-    try {
-      await fetch('http://localhost:5000/api/auth/logout', {
-        method: 'POST',
-        credentials: 'include'
-      });
-      setIsAuthenticated(false);
-      setUser(null);
-      toast.success('Logged out successfully', { id: loadingToast });
-    } catch (err) {
-      toast.error('Logout failed', { id: loadingToast });
-    }
+  const handleLogoutSuccess = () => {
+    setIsAuthenticated(false);
+    setUser(null);
   };
 
   if (loading) {
@@ -61,38 +59,26 @@ function App() {
   }
 
   return (
-    <>
+    <BrowserRouter>
       <Toaster position="top-right" />
       
       {!isAuthenticated ? (
-        <Login onLoginSuccess={checkAuthStatus} />
+        <Routes>
+          <Route path="*" element={<Login onLoginSuccess={checkAuthStatus} />} />
+        </Routes>
       ) : (
-        <div className="min-h-screen bg-slate-50 text-slate-900 p-8 font-sans">
-          <div className="max-w-7xl mx-auto">
-            
-            {/* Header */}
-            <div className="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm shadow-slate-200/50 mb-8 border border-slate-100">
-              <div>
-                <h1 className="text-2xl font-bold text-slate-800">ISP Dashboard</h1>
-                <p className="text-slate-500 text-sm mt-1">Welcome back, <span className="font-semibold text-blue-600">{user?.username}</span> ({user?.role})</p>
-              </div>
-              <button 
-                onClick={handleLogout}
-                className="px-5 py-2.5 bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 rounded-xl font-medium transition-colors"
-              >
-                Logout
-              </button>
-            </div>
-            
-            {/* Content Area */}
-            <div className="bg-white rounded-2xl shadow-sm shadow-slate-200/50 border border-slate-100 p-8 text-center text-slate-500 min-h-[400px] flex items-center justify-center">
-              <p>Dashboard modules will be loaded here based on your role.</p>
-            </div>
-
-          </div>
-        </div>
+        <Routes>
+          <Route element={<Layout user={user} onLogout={handleLogoutSuccess} />}>
+            <Route path="/" element={<Dashboard user={user} />} />
+            <Route path="/masters/overview" element={<OverviewPlaceholder />} />
+            <Route path="/masters/general" element={<GeneralMasters />} />
+            <Route path="/masters/locations" element={<LocationPlaceholder />} />
+            {/* Catch-all redirect to dashboard */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
       )}
-    </>
+    </BrowserRouter>
   );
 }
 
