@@ -28,36 +28,37 @@ export default function GeneralMasters() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Module Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-slate-900">General Masters</h1>
-        <p className="text-slate-500 mt-1">Configure foundational system data for billing and operations.</p>
+    <div className="space-y-6 animate-fade-in">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-800 tracking-tight">General Masters</h1>
+          <p className="text-slate-500 text-sm mt-1">Configure foundational system data for billing and operations</p>
+        </div>
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-slate-200">
-        <nav className="-mb-px flex space-x-8 overflow-x-auto" aria-label="Tabs">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-2 overflow-x-auto custom-scrollbar">
+        <div className="flex gap-2 min-w-max">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`
-                whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors
+                px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200
                 ${activeTab === tab.id
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                  ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
+                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 }
               `}
             >
               {tab.name}
             </button>
           ))}
-        </nav>
+        </div>
       </div>
 
       {/* Tab Content Area */}
-      <div className="pt-4">
+      <div className="transition-all duration-300">
         {renderTabContent()}
       </div>
     </div>
