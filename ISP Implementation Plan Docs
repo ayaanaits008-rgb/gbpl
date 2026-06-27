@@ -1,0 +1,71 @@
+# ISP Management System Development Plan
+
+This document outlines the proposed architecture, technology stack, and phased implementation plan for building the **GBPL Global Broadband ISP Management System** based on the provided requirements.
+
+## User Review Required
+
+> [!IMPORTANT]  
+> This is a large-scale enterprise application. Before we begin writing code, please review the proposed Technology Stack and Phased Approach below. We need to align on these technical decisions as they will form the foundation of the entire project.
+
+## Open Questions
+
+> [!WARNING]  
+> 1. **Technology Stack:** Does the proposed tech stack (Next.js, NestJS, PostgreSQL) align with your team's expertise and preferences, or would you prefer alternatives (e.g., Python/FastAPI, Go, React+Vite)?
+> 2. **RADIUS Integration:** For the NAS Management module, will we be integrating with an existing RADIUS server (like FreeRADIUS), or does that need to be provisioned as part of this project?
+> 3. **Design System:** As per my instructions, I will default to a premium Vanilla CSS/CSS Modules approach for styling to ensure maximum control and a rich aesthetic. Let me know if you have a specific design framework requirement.
+
+## Proposed Technology Stack (Production-Grade)
+
+To ensure the system is scalable, maintainable, and robust, I propose the following stack:
+
+*   **Frontend (User Interface):** Next.js (React Framework) with TypeScript. It provides excellent performance, built-in routing, and a scalable structure for large applications.
+*   **Backend (API & Business Logic):** NestJS (Node.js framework) with TypeScript. NestJS enforces a highly modular architecture (perfect for matching your document's chapters: Masters, Product, NAS, Subscriber).
+*   **Database:** PostgreSQL. The data model (billing, hierarchical locations, products, user sessions) is highly relational, making a robust SQL database the best choice.
+*   **ORM:** Prisma or TypeORM for database interactions and migrations.
+*   **Authentication & Authorization:** JWT (JSON Web Tokens) with strict Role-Based Access Control (RBAC) to differentiate Admins, Support Staff, and Field Engineers.
+
+## Proposed Architecture
+
+The application will follow a strict modular structure on both the backend and frontend:
+
+1.  **Auth & Core Module:** Handling login, sessions, and permissions.
+2.  **Master Configuration Module:** Handling geographic regions, GST details, bank info, and document categories.
+3.  **Product Module:** Handling bandwidth profiles, plans, and add-ons.
+4.  **NAS Module:** Handling MikroTik device configs, IP Pools, and NAT logic.
+5.  **Subscriber Module (The Core Engine):** Handling the customer lifecycle, billing, and NAS assignments.
+6.  **Ticketing & Payments Module:** Handling support requests and revenue tracking.
+
+## Phased Implementation Strategy
+
+Building this all at once is risky. We will follow an iterative, agile approach:
+
+### Phase 1: Foundation & Master Data
+*   Initialize Monorepo or separate Frontend/Backend repositories (currently we have empty `frontend` and `backend` folders).
+*   Set up Next.js and NestJS with ESLint, Prettier, and Husky (pre-commit hooks).
+*   Configure the PostgreSQL database and create the initial schema migrations.
+*   Implement Authentication (Login/Logout).
+*   Build the **Master Configuration Module** (APIs and UI for Location, Bank, GST, etc.).
+
+### Phase 2: Commercial Offerings & Network Infrastructure
+*   Build the **Product Module** (Bandwidth, Plans, Add-ons).
+*   Build the **NAS Management Module** (NAS device registry, IP Pools).
+
+### Phase 3: The Core Engine (Subscriber Management)
+*   Implement the complex Multi-Step Subscriber Creation flow.
+*   Link Subscribers to Plans and NAS IP Pools.
+*   Implement core billing logic (Invoices).
+
+### Phase 4: Operations & Support
+*   Build the **Ticket Management Module**.
+*   Build the **Payments & Receipts Module** (Debit/Credit Notes).
+*   Implement the **Dashboard** analytics and reporting features.
+
+## Verification Plan
+
+### Automated Tests
+*   **Backend:** Jest for unit testing business logic and E2E testing API endpoints (especially for critical flows like Subscriber creation and billing).
+*   **Frontend:** React Testing Library for component testing.
+
+### Manual Verification
+*   We will continuously test the UI flows locally.
+*   We will ensure the database schema handles the relational constraints defined in the requirements.
