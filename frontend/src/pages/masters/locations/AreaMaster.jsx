@@ -21,8 +21,8 @@ export default function AreaMaster() {
   const fetchData = async () => {
     try {
       const [aRes, cRes] = await Promise.all([
-        fetch('http://localhost:5000/api/locations/areas', { credentials: 'include' }),
-        fetch('http://localhost:5000/api/locations/cities', { credentials: 'include' })
+        fetch('/api/locations/areas', { credentials: 'include' }),
+        fetch('/api/locations/cities', { credentials: 'include' })
       ]);
       
       if (aRes.ok && cRes.ok) {
@@ -66,8 +66,8 @@ export default function AreaMaster() {
     const loadingToast = toast.loading(editId ? 'Updating area...' : 'Adding area...');
     
     const url = editId 
-      ? `http://localhost:5000/api/locations/areas/${editId}`
-      : 'http://localhost:5000/api/locations/areas';
+      ? `/api/locations/areas/${editId}`
+      : '/api/locations/areas';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -97,7 +97,7 @@ export default function AreaMaster() {
     if (!window.confirm('Are you sure you want to delete this area?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/locations/areas/${id}`, {
+      const response = await fetch(`/api/locations/areas/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

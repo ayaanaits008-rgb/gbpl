@@ -20,8 +20,8 @@ export default function CityMaster() {
   const fetchData = async () => {
     try {
       const [cRes, dRes] = await Promise.all([
-        fetch('http://localhost:5000/api/locations/cities', { credentials: 'include' }),
-        fetch('http://localhost:5000/api/locations/districts', { credentials: 'include' })
+        fetch('/api/locations/cities', { credentials: 'include' }),
+        fetch('/api/locations/districts', { credentials: 'include' })
       ]);
       
       if (cRes.ok && dRes.ok) {
@@ -63,8 +63,8 @@ export default function CityMaster() {
     const loadingToast = toast.loading(editId ? 'Updating city...' : 'Adding city...');
     
     const url = editId 
-      ? `http://localhost:5000/api/locations/cities/${editId}`
-      : 'http://localhost:5000/api/locations/cities';
+      ? `/api/locations/cities/${editId}`
+      : '/api/locations/cities';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -94,7 +94,7 @@ export default function CityMaster() {
     if (!window.confirm('Are you sure you want to delete this city?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/locations/cities/${id}`, {
+      const response = await fetch(`/api/locations/cities/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

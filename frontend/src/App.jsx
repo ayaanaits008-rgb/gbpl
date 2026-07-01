@@ -12,6 +12,13 @@ import ProviderMaster from './pages/products/ProviderMaster';
 import AddonChargeMaster from './pages/products/AddonChargeMaster';
 import DiscountCouponMaster from './pages/products/DiscountCouponMaster';
 import NoteHeadMaster from './pages/products/NoteHeadMaster';
+import ManageTickets from './pages/tickets/ManageTickets';
+import TicketForm from './pages/tickets/TicketForm';
+import TicketView from './pages/tickets/TicketView';
+import TicketLifecycle from './pages/tickets/TicketLifecycle';
+import BusinessImportance from './pages/tickets/BusinessImportance';
+import ReportsGeneration from './pages/reports/ReportsGeneration';
+import FiltersColumnCustomization from './pages/reports/FiltersColumnCustomization';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -24,7 +31,7 @@ function App() {
 
   const checkAuthStatus = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/auth/me', {
+      const response = await fetch('/api/auth/me', {
         credentials: 'include'
       });
       
@@ -106,6 +113,19 @@ function App() {
                 <NoteHeadMaster />
               </div>
             } />
+
+            {/* Ticket Management Routes */}
+            <Route path="/tickets" element={<ManageTickets />} />
+            <Route path="/tickets/create" element={<TicketForm />} />
+            <Route path="/tickets/:id" element={<TicketView />} />
+            <Route path="/tickets/:id/edit" element={<TicketForm />} />
+            <Route path="/tickets/lifecycle" element={<TicketLifecycle />} />
+            <Route path="/tickets/importance" element={<BusinessImportance />} />
+
+            {/* Reports Module Routes */}
+            <Route path="/reports/generation" element={<ReportsGeneration />} />
+            <Route path="/reports/filters" element={<FiltersColumnCustomization />} />
+
             {/* Catch-all redirect to dashboard */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

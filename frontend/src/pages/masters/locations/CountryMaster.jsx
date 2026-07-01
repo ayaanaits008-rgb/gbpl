@@ -20,7 +20,7 @@ export default function CountryMaster() {
 
   const fetchData = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/locations/countries', {
+      const response = await fetch('/api/locations/countries', {
         credentials: 'include'
       });
       if (response.ok) {
@@ -61,8 +61,8 @@ export default function CountryMaster() {
     const loadingToast = toast.loading(editId ? 'Updating country...' : 'Adding country...');
     
     const url = editId 
-      ? `http://localhost:5000/api/locations/countries/${editId}`
-      : 'http://localhost:5000/api/locations/countries';
+      ? `/api/locations/countries/${editId}`
+      : '/api/locations/countries';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -93,7 +93,7 @@ export default function CountryMaster() {
     if (!window.confirm('Are you sure you want to delete this country?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/locations/countries/${id}`, {
+      const response = await fetch(`/api/locations/countries/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

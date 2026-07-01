@@ -19,7 +19,7 @@ export default function DiscountCouponMaster() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/products/coupons', { credentials: 'include' });
+      const res = await fetch('/api/products/coupons', { credentials: 'include' });
       if (res.ok) setCoupons(await res.json());
       else toast.error('Failed to fetch discount coupons');
     } catch (err) {
@@ -45,7 +45,7 @@ export default function DiscountCouponMaster() {
 
     setIsSubmitting(true);
     const loadingToast = toast.loading(editId ? 'Updating...' : 'Adding...');
-    const url = editId ? `http://localhost:5000/api/products/coupons/${editId}` : 'http://localhost:5000/api/products/coupons';
+    const url = editId ? `/api/products/coupons/${editId}` : '/api/products/coupons';
     
     try {
       const response = await fetch(url, {
@@ -73,7 +73,7 @@ export default function DiscountCouponMaster() {
     if (!window.confirm('Delete this coupon?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/products/coupons/${id}`, { method: 'DELETE', credentials: 'include' });
+      const response = await fetch(`/api/products/coupons/${id}`, { method: 'DELETE', credentials: 'include' });
       if (response.ok) {
         toast.success('Deleted successfully!', { id: loadingToast });
         fetchData();

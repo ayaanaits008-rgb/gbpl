@@ -19,7 +19,7 @@ export default function BankMaster() {
 
   const fetchBanks = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/masters/banks', {
+      const response = await fetch('/api/masters/banks', {
         credentials: 'include'
       });
       if (response.ok) {
@@ -58,8 +58,8 @@ export default function BankMaster() {
     setIsSubmitting(true);
     const loadingToast = toast.loading(editId ? 'Updating bank...' : 'Adding bank...');
     const url = editId
-      ? `http://localhost:5000/api/masters/banks/${editId}`
-      : 'http://localhost:5000/api/masters/banks';
+      ? `/api/masters/banks/${editId}`
+      : '/api/masters/banks';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -91,7 +91,7 @@ export default function BankMaster() {
 
     const loadingToast = toast.loading('Deleting bank...');
     try {
-      const response = await fetch(`http://localhost:5000/api/masters/banks/${id}`, {
+      const response = await fetch(`/api/masters/banks/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

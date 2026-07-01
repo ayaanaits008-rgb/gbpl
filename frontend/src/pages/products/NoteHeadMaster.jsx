@@ -18,7 +18,7 @@ export default function NoteHeadMaster() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/products/noteheads', { credentials: 'include' });
+      const res = await fetch('/api/products/noteheads', { credentials: 'include' });
       if (res.ok) setNoteHeads(await res.json());
       else toast.error('Failed to fetch note heads');
     } catch (err) {
@@ -44,7 +44,7 @@ export default function NoteHeadMaster() {
 
     setIsSubmitting(true);
     const loadingToast = toast.loading(editId ? 'Updating...' : 'Adding...');
-    const url = editId ? `http://localhost:5000/api/products/noteheads/${editId}` : 'http://localhost:5000/api/products/noteheads';
+    const url = editId ? `/api/products/noteheads/${editId}` : '/api/products/noteheads';
     
     try {
       const response = await fetch(url, {
@@ -72,7 +72,7 @@ export default function NoteHeadMaster() {
     if (!window.confirm('Delete this Note Head?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/products/noteheads/${id}`, { method: 'DELETE', credentials: 'include' });
+      const response = await fetch(`/api/products/noteheads/${id}`, { method: 'DELETE', credentials: 'include' });
       if (response.ok) {
         toast.success('Deleted successfully!', { id: loadingToast });
         fetchData();

@@ -20,8 +20,8 @@ export default function StateMaster() {
   const fetchData = async () => {
     try {
       const [sRes, cRes] = await Promise.all([
-        fetch('http://localhost:5000/api/locations/states', { credentials: 'include' }),
-        fetch('http://localhost:5000/api/locations/countries', { credentials: 'include' })
+        fetch('/api/locations/states', { credentials: 'include' }),
+        fetch('/api/locations/countries', { credentials: 'include' })
       ]);
       
       if (sRes.ok && cRes.ok) {
@@ -63,8 +63,8 @@ export default function StateMaster() {
     const loadingToast = toast.loading(editId ? 'Updating state...' : 'Adding state...');
     
     const url = editId 
-      ? `http://localhost:5000/api/locations/states/${editId}`
-      : 'http://localhost:5000/api/locations/states';
+      ? `/api/locations/states/${editId}`
+      : '/api/locations/states';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -94,7 +94,7 @@ export default function StateMaster() {
     if (!window.confirm('Are you sure you want to delete this state?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/locations/states/${id}`, {
+      const response = await fetch(`/api/locations/states/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

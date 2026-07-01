@@ -19,7 +19,7 @@ export default function GSTMaster() {
 
   const fetchGSTs = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/masters/gst', {
+      const response = await fetch('/api/masters/gst', {
         credentials: 'include'
       });
       if (response.ok) {
@@ -64,8 +64,8 @@ export default function GSTMaster() {
     const loadingToast = toast.loading(editId ? 'Updating GST record...' : 'Adding GST record...');
     
     const url = editId 
-      ? `http://localhost:5000/api/masters/gst/${editId}`
-      : 'http://localhost:5000/api/masters/gst';
+      ? `/api/masters/gst/${editId}`
+      : '/api/masters/gst';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -97,7 +97,7 @@ export default function GSTMaster() {
 
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/masters/gst/${id}`, {
+      const response = await fetch(`/api/masters/gst/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

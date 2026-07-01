@@ -18,7 +18,7 @@ export default function ProviderMaster() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/products/providers', { credentials: 'include' });
+      const res = await fetch('/api/products/providers', { credentials: 'include' });
       if (res.ok) setProviders(await res.json());
       else toast.error('Failed to fetch providers');
     } catch (err) {
@@ -44,7 +44,7 @@ export default function ProviderMaster() {
 
     setIsSubmitting(true);
     const loadingToast = toast.loading(editId ? 'Updating...' : 'Adding...');
-    const url = editId ? `http://localhost:5000/api/products/providers/${editId}` : 'http://localhost:5000/api/products/providers';
+    const url = editId ? `/api/products/providers/${editId}` : '/api/products/providers';
     
     try {
       const response = await fetch(url, {
@@ -72,7 +72,7 @@ export default function ProviderMaster() {
     if (!window.confirm('Delete this provider?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/products/providers/${id}`, { method: 'DELETE', credentials: 'include' });
+      const response = await fetch(`/api/products/providers/${id}`, { method: 'DELETE', credentials: 'include' });
       if (response.ok) {
         toast.success('Deleted successfully!', { id: loadingToast });
         fetchData();

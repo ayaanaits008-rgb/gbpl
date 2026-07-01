@@ -12,7 +12,7 @@ export default function Login({ onLoginSuccess }) {
     const loginToast = toast.loading('Signing in...');
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include', // Important to allow the server to set the httpOnly cookie

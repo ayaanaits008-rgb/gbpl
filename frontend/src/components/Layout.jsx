@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Settings, Users, LogOut, Menu, X, Landmark, FileText, ChevronDown } from 'lucide-react';
+import { LayoutDashboard, Settings, Users, LogOut, Menu, X, Landmark, FileText, ChevronDown, Ticket } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function Layout({ user, onLogout }) {
@@ -25,13 +25,23 @@ export default function Layout({ user, onLogout }) {
         { name: 'Discount Coupon', href: '/products/coupons' },
         { name: 'Note Head Master', href: '/products/notehead' }
     ]},
+    { name: 'Ticket Management', icon: Ticket, subItems: [
+        { name: 'Manage Tickets', href: '/tickets' },
+        { name: 'Create Ticket', href: '/tickets/create' },
+        { name: 'Ticket Lifecycle', href: '/tickets/lifecycle' },
+        { name: 'Business Importance', href: '/tickets/importance' }
+    ]},
+    { name: 'Reports Module', icon: FileText, subItems: [
+      { name: 'Reports Generation', href: '/reports/generation' },
+      { name: 'Filters & Column Customization', href: '/reports/filters' }
+    ]},
     { name: 'Subscriber Module', href: '/subscribers', icon: Users },
   ];
 
   const handleLogout = async () => {
     const loadingToast = toast.loading('Logging out...');
     try {
-      await fetch('http://localhost:5000/api/auth/logout', {
+      await fetch('/api/auth/logout', {
         method: 'POST',
         credentials: 'include'
       });
@@ -43,7 +53,7 @@ export default function Layout({ user, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex font-sans">
+    <div className="h-screen bg-slate-50 flex font-sans overflow-hidden">
       
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
@@ -55,8 +65,8 @@ export default function Layout({ user, onLogout }) {
 
       {/* Sidebar */}
       <aside className={`
-        fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-slate-300 transition-transform duration-300 ease-in-out
-        lg:translate-x-0 lg:static lg:block
+        fixed inset-y-0 left-0 z-50 w-72 h-full bg-slate-900 text-slate-300 transition-transform duration-300 ease-in-out
+        lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 lg:block
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
       `}>
         <div className="h-full flex flex-col">
@@ -72,7 +82,7 @@ export default function Layout({ user, onLogout }) {
             </button>
           </div>
 
-          <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+          <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto scrollbar-hide">
             {navigation.map((item) => {
               if (item.subItems) {
                 const isExpanded = expandedMenus[item.name];

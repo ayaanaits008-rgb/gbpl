@@ -36,9 +36,9 @@ export default function PlanMaster() {
   const fetchData = async () => {
     try {
       const [planRes, bwRes, provRes] = await Promise.all([
-        fetch('http://localhost:5000/api/products/plans', { credentials: 'include' }),
-        fetch('http://localhost:5000/api/products/bandwidths', { credentials: 'include' }),
-        fetch('http://localhost:5000/api/products/providers', { credentials: 'include' })
+        fetch('/api/products/plans', { credentials: 'include' }),
+        fetch('/api/products/bandwidths', { credentials: 'include' }),
+        fetch('/api/products/providers', { credentials: 'include' })
       ]);
       
       if (planRes.ok) setPlans(await planRes.json());
@@ -75,7 +75,7 @@ export default function PlanMaster() {
 
     setIsSubmitting(true);
     const loadingToast = toast.loading(editId ? 'Updating...' : 'Adding...');
-    const url = editId ? `http://localhost:5000/api/products/plans/${editId}` : 'http://localhost:5000/api/products/plans';
+    const url = editId ? `/api/products/plans/${editId}` : '/api/products/plans';
     
     const payload = {
       name, plan_type: planType, bandwidth_id: bandwidthId, provider_id: providerId || null,
@@ -110,7 +110,7 @@ export default function PlanMaster() {
     if (!window.confirm('Delete this plan?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/products/plans/${id}`, { method: 'DELETE', credentials: 'include' });
+      const response = await fetch(`/api/products/plans/${id}`, { method: 'DELETE', credentials: 'include' });
       if (response.ok) {
         toast.success('Deleted successfully!', { id: loadingToast });
         fetchData();

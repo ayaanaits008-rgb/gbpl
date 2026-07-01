@@ -1,0 +1,990 @@
+--- PAGE 1 ---
+SYSTEM DOCUMENTATION
+GBPL Global
+Broadband
+ISP Management System
+Complete Module Reference Guide
+Version 1.0
+Classification: Confidential
+February 14, 2026
+Prepared for Internal Use & Stakeholder Reference
+
+
+--- PAGE 2 ---
+Contents
+1
+Dashboard
+3
+1.1
+Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+1.2
+Monitoring . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+2
+Master Configuration Module
+4
+2.1
+Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+2.2
+General Masters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+2.2.1
+Bank Master
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+2.2.2
+Document Category Master . . . . . . . . . . . . . . . . . . . . .
+5
+2.2.3
+Document Head Master
+. . . . . . . . . . . . . . . . . . . . . . .
+5
+2.2.4
+GST Master . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.2.5
+Salutation Master . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.3
+Location Master Module . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.3.1
+Country Master . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.3.2
+State Master
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.3.3
+District Master . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.3.4
+City Master . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2.3.5
+Area Master . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2.4
+Common Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2.5
+Business Importance . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+3
+Product Module — Broadband Management
+9
+3.1
+Broadband Configuration . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+3.1.1
+Bandwidth Master
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+3.1.2
+Plan Master . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+3.2
+Manufacturer / Provider Master . . . . . . . . . . . . . . . . . . . . . . .
+10
+3.3
+Add-on Charges . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+3.4
+Discount Coupon Module
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+3.5
+Note Head Master
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+3.6
+Complete Business Flow . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+4
+NAS Management Module
+13
+4.1
+NAS (Network Access Server) . . . . . . . . . . . . . . . . . . . . . . . .
+13
+4.1.1
+NAS List View
+. . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13
+4.1.2
+NAS Configuration Form . . . . . . . . . . . . . . . . . . . . . . .
+13
+4.2
+IP Pool Management . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14
+4.3
+IP NAT Management . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14
+4.4
+Complete Network Flow . . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+4.5
+Module Classification & Importance . . . . . . . . . . . . . . . . . . . . .
+15
+5
+Subscriber Management Module
+16
+5.1
+Manage Subscriber . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+16
+5.1.1
+Creation Form (Multi-Step) . . . . . . . . . . . . . . . . . . . . .
+16
+5.2
+Users . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+5.3
+Quick Activities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+17
+5 4
+In oices
+17
+
+
+--- PAGE 3 ---
+CONTENTS
+GBPL Global Broadband
+5.9
+Module Classification . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+6
+Ticket Management Module
+20
+6.1
+Manage Tickets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20
+6.2
+Ticket Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20
+6.3
+Ticket Lifecycle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21
+6.4
+Business Importance . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21
+7
+Reports Module
+22
+7.1
+Reports Generation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+22
+7.2
+Filters & Column Customization
+. . . . . . . . . . . . . . . . . . . . . .
+22
+8
+My Payments
+23
+8.1
+Payment List Page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+8.2
+Online Payment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+System Architecture Overview
+24
+2
+
+
+--- PAGE 4 ---
+Chapter 1
+Dashboard
+The Dashboard module provides a comprehensive overview of the entire ISP system. It
+is divided into two primary sections: Analysis and Monitoring.
+1.1 Analysis
+The Analysis sub-module offers key performance indicators and summary metrics.
+Analysis Metrics
+Total Connections — Aggregate count of all active connections
+Popular Plans — Most subscribed broadband plans
+Total Connections (Organization-wise) — Summary breakdown by organi-
+zation
+Upcoming Renewals — Connections due for renewal
+Revenue Collection — Total revenue collected
+Expired User Count — Expired subscriptions
+Renewed User Count — Successfully renewed subscriptions
+Activated User Count — Newly activated connections
+Disconnected User Count — Terminated connections
+Registered User Count — Total registered subscribers
+1.2 Monitoring
+Real-time network and user activity tracking.
+Monitoring Components
+Online Users — Time-series graph showing user count over time
+Live PPPoE Users — Real-time PPPoE session count
+Live Hotspot Users — Real-time hotspot user count
+Live Static Users — Real-time static IP user count
+Bandwidth — Time-series graph showing bandwidth utilization
+3
+
+
+--- PAGE 5 ---
+Chapter 2
+Master Configuration Module
+System Name:
+GBPL Global Broadband
+Logged User:
+demo
+2.1 Overview
+The Master Configuration Module is the foundation data setup module for the entire
+system. It manages:
+General Master Data
+Location Hierarchy
+Financial & Compliance Details
+Document Configuration
+Organizational Mapping
+2.2 General Masters
+Under Master →General, the following masters are available:
+1. Bank
+2. Document Category
+3. Document Head
+4. GST
+5. Salutation
+4
+
+
+--- PAGE 6 ---
+CHAPTER 2. MASTER CONFIGURATION MODULE
+GBPL Global Broadband
+2.2.1 Bank Master
+Purpose
+To manage bank details used across the system for financial transactions and payment
+processing.
+Field
+Description
+Example
+Bank Code
+Unique identifier (IFSC)
+SBIN0004857
+Bank Name
+Full name of the bank
+State Bank of India
+Action
+Edit / Delete
+—
+Table 2.1: Bank Master Fields
+Features
+Add new bank
+Edit bank details
+Delete bank
+Download list
+Pagination support
+Search functionality
+2.2.2 Document Category Master
+Purpose
+To classify different document types used for subscriber verification and compliance.
+Sample Categories: PAN Card, Aadhaar Card, Manage Ticket Attachment, Business
+Proof
+Features
+Add / Edit / Delete category
+Download option
+2.2.3 Document Head Master
+Purpose
+To define specific document names and map them under their respective categories.
+Document Head
+Document Category
+Manage Ticket
+Manage Ticket Attachment
+DAS/ISP/Business License
+Business Proof
+Registration Certification
+Address Proof
+GST Registration Certificate
+Address Proof
+Table 2.2: Document Head Mapping
+5
+
+
+--- PAGE 7 ---
+CHAPTER 2. MASTER CONFIGURATION MODULE
+GBPL Global Broadband
+2.2.4 GST Master
+Purpose
+To manage GST registration details for tax compliance and invoice generation.
+Fields: GSTIN, GST Registration Date, Action
+Sample Entries:
+27AAACR5055K1Z7 — 17-Sep-2025
+08AAFCR7892B1Z4 — 17-Sep-2025
+19AAJCG1273H1ZH — 16-Jul-2025
+2.2.5 Salutation Master
+Purpose
+To define salutation options for users and customers.
+Values: Dear, Miss, Dr., Mrs., Mr.
+2.3 Location Master Module
+Under Master →Location, the system maintains hierarchical geographical data sup-
+porting multi-level address management:
+1. Country
+2. State
+3. District
+4. City
+5. Area
+2.3.1 Country Master
+Code
+Country
+Default
+Action
+8888
+Australia
+—
+Edit/Delete
+IND
+India
+✓Enabled
+Edit/Delete
+Table 2.3: Country Master
+2.3.2 State Master
+2.3.3 District Master
+Fields: District Code, District Name, State Name, Action
+6
+
+
+--- PAGE 8 ---
+CHAPTER 2. MASTER CONFIGURATION MODULE
+GBPL Global Broadband
+Code
+State
+Country
+UT
+8888
+Victoria
+Australia
+No
+MH
+Maharashtra
+India
+No
+RJ
+Rajasthan
+India
+No
+WB
+West Bengal
+India
+No
+Table 2.4: State Master
+Sample: JDH — Jodhpur — Rajasthan
+2.3.4 City Master
+Code
+City
+District
+Pin
+State
+VAN
+VAN
+Jodhpur
+627003
+Rajasthan
+JDH
+Jodhpur
+Jodhpur
+342001
+Rajasthan
+MB
+Murshidabad
+—
+742151
+West Bengal
+Table 2.5: City Master
+2.3.5 Area Master
+Fields: Area Code, Area Name, City Name, Pin Code, Organization, Action
+Sample:
+JD — SLNCN1 — Jodhpur — SLNCN1
+JD2 — SLNCN2 — Jodhpur — SLNCN2
+Area_51 — Murshidabad — SS BROADBAND
+2.4 Common Features
+Common Functional Features
+✓Add button
+✓Edit option
+✓Delete option
+✓Download data
+✓Pagination
+✓Sorting & Search
+✓Toggle switch
+✓Role-based header
+2.5 Business Importance
+7
+
+
+--- PAGE 9 ---
+CHAPTER 2. MASTER CONFIGURATION MODULE
+GBPL Global Broadband
+Why This Module Matters
+Data consistency across the system
+Standardized document management
+GST compliance tracking
+Location-based service mapping
+Organizational area allocation
+Clean master data for billing & operations
+Primary Users: Admin users, Configuration managers, Back-office operators
+8
+
+
+--- PAGE 10 ---
+Chapter 3
+Product Module — Broadband Manage-
+ment
+This module manages all product-related configurations for Broadband services. It
+defines what you sell, how you sell it, and how pricing works.
+Module Components
+Bandwidth Configuration
+Plan Management
+Manufacturer / Provider
+Add-on Charges
+Discount Coupons
+Note Head
+3.1 Broadband Configuration
+Under Product →Broadband, there are two core masters: Bandwidth and Plan.
+3.1.1 Bandwidth Master
+Purpose
+Defines internet speed profiles available for broadband plans.
+Bandwidth Name
+Down (Mbps)
+Up (Mbps)
+test 40 MBPS
+20
+30
+test 30 MBPS
+30
+30
+50 MBPS
+50
+50
+80 Mbps
+80
+80
+300 MBPS
+300
+300
+Table 3.1: Bandwidth Master Sample Data
+Features
+✓Add new bandwidth
+✓Edit speed configuration
+✓Activate / Deactivate
+✓Download list
+9
+
+
+--- PAGE 11 ---
+CHAPTER 3. PRODUCT MODULE — BROADBAND MANAGEMENT
+GBPL Global Broadband
+3.1.2 Plan Master
+Purpose
+Defines sellable broadband plans linked to bandwidth profiles.
+Plan List Fields: Plan Name, Plan Type, Volume, Bandwidth, Status, Action
+Sample Plans: 40 mbps unlimited, SLNCN 30 mbps, SLNCN 50 mbps
+Plan Creation Form
+Basic Detail Section
+Plan Name (Required)
+Plan Type (Unlimited)
+Bandwidth (Dropdown)
+Provider
+SAC Code (e.g., 998421)
+Plan For (Residential & Commercial)
+Sales Policy Detail
+Effective Date
+Validity (Days)
+Selling Price
+Tax Selection
+Mark as Demo (Toggle)
+Recharge on Portal (ON/OFF)
+Renewable (ON/OFF)
+Auto Renewable (ON/OFF)
+Allow Reversal (ON/OFF)
+Business Role: Plan Master defines Pricing, Duration, Tax rules, Recharge policy,
+and Renewal behavior. This is the core revenue model configuration.
+3.2 Manufacturer / Provider Master
+Product →Manufacturer / Provider
+Purpose
+Manages hardware vendors or service providers for router/modem management and
+vendor linking.
+Fields: Product Type (Hardware), Manufacturer Code, Manufacturer Name
+Sample: MICROTEK1, MICROTEK
+3.3 Add-on Charges
+Product →Add-on Charges
+10
+
+
+--- PAGE 12 ---
+CHAPTER 3. PRODUCT MODULE — BROADBAND MANAGEMENT
+GBPL Global Broadband
+Purpose
+Defines extra charges: speed top-ups, installation charges, activation fees, and tem-
+porary upgrades.
+Add-on Form:
+Add-on Name (Required), Refundable (Checkbox)
+Occurrence Type (Once / Recurring)
+Effective Date, Expiry Date, Selling Price, Tax
+Disconnect Connection (Option)
+3.4 Discount Coupon Module
+Product →Discount Coupon
+Purpose
+Manages promotional discounts for campaigns, limited-time offers, and sales promo-
+tions.
+Code
+Name
+Discount
+Status
+D50
+50% Discount
+50%
+Active
+DISC5
+5% Discount
+5%
+Inactive
+Table 3.2: Discount Coupon Sample Data
+3.5 Note Head Master
+Product →Note Head
+Purpose
+Defines predefined note headers for billing documentation and invoice notes.
+Fields: Note Head Name, Default Value, Status, Action
+3.6 Complete Business Flow
+Business Flow
+1. Create Bandwidth (Speed Profile)
+2. Create Plan using Bandwidth
+3. Set Pricing & Tax Rules
+4. Add Optional Add-on Charges
+5. Create Discount Coupons
+11
+
+
+--- PAGE 13 ---
+CHAPTER 3. PRODUCT MODULE — BROADBAND MANAGEMENT
+GBPL Global Broadband
+6. Link Manufacturer (if hardware involved)
+This module controls: Revenue structure, Speed offerings, Pricing strategy, Promo-
+tional control, and Renewal policies. It is the commercial backbone of the broad-
+band system.
+12
+
+
+--- PAGE 14 ---
+Chapter 4
+NAS Management Module
+This module manages the network infrastructure layer — the technical backbone
+of subscriber internet delivery.
+Module Components
+NAS Configuration
+IP Pool Management
+IP NAT Mapping
+This
+module
+connects
+Broadband
+Plans,
+Subscribers,
+Network
+Devices
+(Router/NAS), and Public & Private IP allocation.
+4.1 NAS (Network Access Server)
+NAS Management →NAS
+Purpose
+Configures the network device (Router/NAS) that authenticates users, assigns IP
+addresses, applies bandwidth rules, and connects with the RADIUS server.
+4.1.1 NAS List View
+NAS Name
+Type
+IP Address
+Status
+MikroTik-3011
+MikroTik
+103.109.222.154
+Active
+Table 4.1: NAS List View
+4.1.2 NAS Configuration Form
+Basic Information
+NAS Name
+NAS Type
+Firmware Version
+NAS Identifier
+MAC Address
+IP Address
+NAS Secret (RADIUS key)
+13
+
+
+--- PAGE 15 ---
+CHAPTER 4. NAS MANAGEMENT MODULE
+GBPL Global Broadband
+Authentication Details
+NAS User Name, Password
+Radius Configuration
+Use CoA (Change of Authorization)
+Connection Flow: Subscriber →RADIUS →NAS (Router) →Internet
+Without NAS configuration, plans cannot be enforced.
+4.2 IP Pool Management
+NAS Management →IP Pool
+Purpose
+Defines IP address ranges assigned to subscribers. Each pool belongs to a NAS device.
+Pool Name
+Type
+IP / Prefix
+PUBLIC
+Public
+17.5.7.3/30
+GBPL_TEST
+Private
+10.10.100.0/24
+KANDI-2
+Private
+10.10.4.128/25
+KANDI-1
+Private
+10.10.4.0/25
+GBPL4_LALGOLA
+Private
+10.1.20.0/24
+Table 4.2: IP Pool Sample Data
+Form Fields: NAS Selection, Pool Name, Pool Type, IP Address & Prefix, Subnet Mask
+(auto), Network IP, Broadcast IP, First/Last Host, Total Hosts, Mark all IPs Functional,
+Remarks
+4.3 IP NAT Management
+NAS Management →IP NAT
+Purpose
+Defines NAT mapping between Public IP Pool and Private IP Pool.
+Example: Public Pool: PUBLIC ←→Private Pool: KANDI-1 ←→NAT Ratio: 1:2
+NAT Logic
+Ratio 1:2 means 1 Public IP serves 2 Private IP users. Used when:
+✓Public IPs are limited
+✓Many users share few public IPs
+✓CGNAT-like implementation required
+14
+
+
+--- PAGE 16 ---
+CHAPTER 4. NAS MANAGEMENT MODULE
+GBPL Global Broadband
+4.4 Complete Network Flow
+Business Flow
+1. Subscriber buys Plan
+2. Plan linked to Bandwidth
+3. Subscriber authenticates via RADIUS
+4. NAS verifies user
+5. IP Pool assigns Private IP
+6. NAT maps Private IP →Public IP
+7. Internet Access Granted
+4.5 Module Classification & Importance
+Section
+Type
+NAS
+Infrastructure Configuration
+IP Pool
+Network Planning
+IP NAT
+IP Optimization & Public IP Management
+Table 4.3: NAS Module Classification
+Without this module:
+✗No IP assignment
+✗No plan enforcement
+✗No internet connectivity
+15
+
+
+--- PAGE 17 ---
+Chapter 5
+Subscriber Management Module
+This module is the customer lifecycle & billing management system — the oper-
+ational and financial heart of the system.
+Module Components
+Manage Subscriber
+Users
+Quick Activities
+Invoices
+Subscriber Receipt
+Debit Note
+Credit Note
+5.1 Manage Subscriber
+Subscriber Management →Manage Subscriber
+Purpose
+Add new subscribers, edit details, view list, and manage subscriber status.
+Sub. ID
+Name
+Details
+Status
+SUB-009
+Babun Sikder
+—
+Active
+SUB-005
+Tausif Khilji
+—
+Active
+Table 5.1: Subscriber List
+5.1.1 Creation Form (Multi-Step)
+Step 1: Subscriber Details
+Name (Title + First + Last), Mobile, Email
+Connection Type (Residential / Commercial)
+Organization, CAF Number, GST Number
+Step 2: Address Details
+Billing Address: Flat/Plot No, Area, City, State, Country
+Installation Address: Same structure; option to copy billing address
+16
+
+
+--- PAGE 18 ---
+CHAPTER 5. SUBSCRIBER MANAGEMENT MODULE
+GBPL Global Broadband
+Step 3: Connection & Product
+Plan selection, Activation details, Validity, Base price
+5.2 Users
+Subscriber Management →Users
+Purpose
+Maps subscriber to login user account for RADIUS authentication and connection
+tracking.
+Fields: User ID, Subscriber ID/Name, Mobile, Email, Organization, Base Plan, Con-
+nection End Date, Connection Status, Online Status
+Example: babun.sikder →SUB-009 →30 Mbps — Running/Offline
+5.3 Quick Activities
+Subscriber Management →Quick Activities
+Purpose
+One-click operations for subscriber support — the technical support dashboard.
+Quick Operations
+Recharge
+Pause
+Disconnect
+Add Balance
+Update Bandwidth
+Update Expiry Date
+CPE Management
+CPE Detail/Configuration
+Connected Devices
+Authentication Update
+Reboot
+Quick Diagnostic
+5.4 Invoices
+Subscriber Management →Invoices
+Purpose
+Auto or manually generated billing invoices. Core accounting component.
+Fields: Date, Invoice #, Subscriber ID/Name, User ID, Invoice Amount, Status (Paid
+/ Partially Paid)
+17
+
+
+--- PAGE 19 ---
+CHAPTER 5. SUBSCRIBER MANAGEMENT MODULE
+GBPL Global Broadband
+5.5 Subscriber Receipt
+Subscriber Management →Subscriber Receipt
+Purpose
+Records payments received from subscribers.
+Fields: Date, Receipt No., Amount, Payment Mode, Subscriber, Status
+Business Flow
+Invoice Generated →Payment Received →Receipt Created →Invoice
+Updated
+5.6 Debit Note
+Subscriber Management →Debit Note
+Purpose
+Increases subscriber payable amount for additional charges, penalties, or adjust-
+ments.
+Fields: Debit Note #, Subscriber, Service, Note Head, Date, Total Rate, Final Amount,
+Status
+5.7 Credit Note
+Subscriber Management →Credit Note
+Purpose
+Reduces subscriber payable amount for refunds, billing corrections, or overcharge
+adjustments.
+Fields: Credit Note #, Adjustment With (Invoice), Date, Product Selection, Credit
+Note Summary/Amount
+5.8 Complete Business Flow
+Business Flow
+1. Create Subscriber
+2. Assign Plan
+3. User Created
+4. Authentication via NAS
+5. Invoice Generated
+6. Payment Received
+18
+
+
+--- PAGE 20 ---
+CHAPTER 5. SUBSCRIBER MANAGEMENT MODULE
+GBPL Global Broadband
+7. Receipt Issued
+8. Adjustments via Debit/Credit Notes
+9. Quick Actions for Support
+5.9 Module Classification
+Section
+Type
+Manage Subscriber
+Customer Master
+Users
+Login & Connection Tracking
+Quick Activities
+Support Operations
+Invoices
+Billing
+Receipt
+Payment Entry
+Debit Note
+Charge Adjustment
+Credit Note
+Refund / Adjustment
+Table 5.2: Subscriber Module Classification
+System Importance
+This is the Revenue & Customer Lifecycle Engine — the most operationally
+critical module in the entire ISP system.
+19
+
+
+--- PAGE 21 ---
+Chapter 6
+Ticket Management Module
+The Customer Support & Issue Tracking System ensuring structured complaint
+resolution and accountability.
+6.1 Manage Tickets
+Ticket Management →Manage Tickets
+Category
+Ticket#
+Type
+Subject
+Priority
+Status
+Complaint
+T#0002
+Fiber Cut
+recharge
+High
+To Do
+Enquiry
+T#0001
+Recharge
+recharge
+Medium
+Closed
+Table 6.1: Ticket List Sample
+Status Types: To Do (Pending), In Progress, Closed (Resolved)
+Priority Levels: Low, Medium, High
+6.2 Ticket Form
+Section 1: Subscriber Detail
+Organization, Subscriber ID, Service, User ID
+Links ticket to: Subscriber →Service →Active Connection
+Section 2: Ticket Detail
+Basic: Ticket # (Auto), Category, Type, Priority, Assignee
+Content: Subject, Description
+Attachments: PNG/JPG/PDF, max 5 MB per file
+6.3 Ticket Lifecycle
+20
+
+
+--- PAGE 22 ---
+CHAPTER 6. TICKET MANAGEMENT MODULE
+GBPL Global Broadband
+Business Flow
+1. Subscriber faces issue
+2. Ticket created with priority
+3. Assigned to employee
+4. Status: To Do →In Progress →Closed
+5. Resolution recorded
+6.4 Business Importance
+Key Benefits
+✓Organized tracking
+✓Faster resolution
+✓Priority handling
+✓Employee accountability
+✓Quality monitoring
+✓History tracking
+Essential for: ISP support teams, Field engineers, Billing support, Customer service
+desk
+21
+
+
+--- PAGE 23 ---
+Chapter 7
+Reports Module
+Comprehensive business intelligence and analytics capabilities.
+7.1 Reports Generation
+Report Features
+Generate detailed business reports
+Select report type (e.g., Product Detail)
+Choose summary format (e.g., Composition Summary)
+Filter by organization & policy
+Customize report data fields
+Show or download report
+7.2 Filters & Column Customization
+Customize Selection
+Filter by Organization & Organization Type (ISP)
+Choose Product Policy & Plan
+Filter by Composition & Share Type
+Reset or apply filters
+Column Customization
+Select visible report columns
+Enable/disable financial fields
+Customize AGR & commission fields
+Show organization & composition details
+Save as default column setup
+22
+
+
+--- PAGE 24 ---
+Chapter 8
+My Payments
+8.1 Payment List Page
+Purpose
+Displays all franchise/organization payment receipts with date, receipt number,
+amount, payment mode, organization, status, and action view option.
+8.2 Online Payment
+Purpose
+Create a new online payment entry by selecting organization, verifying contact details,
+entering amount, and confirming payment.
+23
+
+
+--- PAGE 25 ---
+System Architecture Overview
+Module
+Primary Role
+Category
+Dashboard
+System overview & monitoring
+Analytics
+Master Module
+Foundation data setup
+Configuration
+Product Module
+Revenue & product definition
+Commercial
+NAS Module
+Network infrastructure
+Technical
+Subscriber Module
+Customer lifecycle & billing
+Operational
+Ticket Module
+Support & issue tracking
+Support
+Reports Module
+Business intelligence
+Analytics
+My Payments
+Payment management
+Financial
+Table 8.1: Complete Module Summary
+Module Interconnection
+Dashboard
+↓
+Master Module
+−→
+Product Module
+−→
+NAS Module
+↘
+↓
+↙
+Subscriber Module (Core)
+↙
+↓
+↘
+Ticket Module
+Reports Module
+My Payments
+GBPL Global Broadband
+ISP Management System — Version 1.0
+Confidential — For Internal Use Only
+February 14, 2026
+24
+
+

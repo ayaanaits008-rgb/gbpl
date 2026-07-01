@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS banks (
 -- Document Masters
 CREATE TABLE IF NOT EXISTS document_categories (
     id SERIAL PRIMARY KEY,
-    name VARCHAR(100) UNIQUE NOT NULL
+    name VARCHAR(100) UNIQUE NOT NULL,
+    file_path VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS document_heads (
@@ -43,5 +44,12 @@ CREATE TABLE IF NOT EXISTS gst_masters (
     gstin VARCHAR(15) UNIQUE NOT NULL,
     registration_date DATE,
     organization_id INT REFERENCES organizations(id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Salutation Master
+CREATE TABLE IF NOT EXISTS salutations (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) UNIQUE NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

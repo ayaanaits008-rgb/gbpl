@@ -23,7 +23,7 @@ export default function AddonChargeMaster() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/products/addons', { credentials: 'include' });
+      const res = await fetch('/api/products/addons', { credentials: 'include' });
       if (res.ok) setAddons(await res.json());
       else toast.error('Failed to fetch add-on charges');
     } catch (err) {
@@ -53,7 +53,7 @@ export default function AddonChargeMaster() {
 
     setIsSubmitting(true);
     const loadingToast = toast.loading(editId ? 'Updating...' : 'Adding...');
-    const url = editId ? `http://localhost:5000/api/products/addons/${editId}` : 'http://localhost:5000/api/products/addons';
+    const url = editId ? `/api/products/addons/${editId}` : '/api/products/addons';
     
     try {
       const response = await fetch(url, {
@@ -84,7 +84,7 @@ export default function AddonChargeMaster() {
     if (!window.confirm('Delete this add-on charge?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/products/addons/${id}`, { method: 'DELETE', credentials: 'include' });
+      const response = await fetch(`/api/products/addons/${id}`, { method: 'DELETE', credentials: 'include' });
       if (response.ok) {
         toast.success('Deleted successfully!', { id: loadingToast });
         fetchData();

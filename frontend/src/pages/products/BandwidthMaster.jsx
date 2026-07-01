@@ -19,7 +19,7 @@ export default function BandwidthMaster() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://localhost:5000/api/products/bandwidths', { credentials: 'include' });
+      const res = await fetch('/api/products/bandwidths', { credentials: 'include' });
       if (res.ok) setBandwidths(await res.json());
       else toast.error('Failed to fetch bandwidths');
     } catch (err) {
@@ -45,7 +45,7 @@ export default function BandwidthMaster() {
 
     setIsSubmitting(true);
     const loadingToast = toast.loading(editId ? 'Updating...' : 'Adding...');
-    const url = editId ? `http://localhost:5000/api/products/bandwidths/${editId}` : 'http://localhost:5000/api/products/bandwidths';
+    const url = editId ? `/api/products/bandwidths/${editId}` : '/api/products/bandwidths';
     
     try {
       const response = await fetch(url, {
@@ -73,7 +73,7 @@ export default function BandwidthMaster() {
     if (!window.confirm('Delete this bandwidth profile?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/products/bandwidths/${id}`, { method: 'DELETE', credentials: 'include' });
+      const response = await fetch(`/api/products/bandwidths/${id}`, { method: 'DELETE', credentials: 'include' });
       if (response.ok) {
         toast.success('Deleted successfully!', { id: loadingToast });
         fetchData();

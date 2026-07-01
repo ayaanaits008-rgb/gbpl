@@ -20,8 +20,8 @@ export default function DistrictMaster() {
   const fetchData = async () => {
     try {
       const [dRes, sRes] = await Promise.all([
-        fetch('http://localhost:5000/api/locations/districts', { credentials: 'include' }),
-        fetch('http://localhost:5000/api/locations/states', { credentials: 'include' })
+        fetch('/api/locations/districts', { credentials: 'include' }),
+        fetch('/api/locations/states', { credentials: 'include' })
       ]);
       
       if (dRes.ok && sRes.ok) {
@@ -63,8 +63,8 @@ export default function DistrictMaster() {
     const loadingToast = toast.loading(editId ? 'Updating district...' : 'Adding district...');
     
     const url = editId 
-      ? `http://localhost:5000/api/locations/districts/${editId}`
-      : 'http://localhost:5000/api/locations/districts';
+      ? `/api/locations/districts/${editId}`
+      : '/api/locations/districts';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -94,7 +94,7 @@ export default function DistrictMaster() {
     if (!window.confirm('Are you sure you want to delete this district?')) return;
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/locations/districts/${id}`, {
+      const response = await fetch(`/api/locations/districts/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

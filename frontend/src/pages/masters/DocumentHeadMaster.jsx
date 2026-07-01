@@ -21,8 +21,8 @@ export default function DocumentHeadMaster() {
   const fetchData = async () => {
     try {
       const [headsRes, catRes] = await Promise.all([
-        fetch('http://localhost:5000/api/masters/doc-heads', { credentials: 'include' }),
-        fetch('http://localhost:5000/api/masters/doc-categories', { credentials: 'include' })
+        fetch('/api/masters/doc-heads', { credentials: 'include' }),
+        fetch('/api/masters/doc-categories', { credentials: 'include' })
       ]);
 
       if (headsRes.ok && catRes.ok) {
@@ -64,8 +64,8 @@ export default function DocumentHeadMaster() {
     const loadingToast = toast.loading(editId ? 'Updating document head...' : 'Adding document head...');
     
     const url = editId 
-      ? `http://localhost:5000/api/masters/doc-heads/${editId}`
-      : 'http://localhost:5000/api/masters/doc-heads';
+      ? `/api/masters/doc-heads/${editId}`
+      : '/api/masters/doc-heads';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -97,7 +97,7 @@ export default function DocumentHeadMaster() {
 
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/masters/doc-heads/${id}`, {
+      const response = await fetch(`/api/masters/doc-heads/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });
@@ -225,7 +225,7 @@ export default function DocumentHeadMaster() {
                             <span className="px-3 py-1 bg-blue-50 rounded-full text-xs">{head.category_name}</span>
                             {head.category_file_path && (
                               <a 
-                                href={`http://localhost:5000/uploads/${head.category_file_path}`} 
+                                href={`/uploads/${head.category_file_path}`} 
                                 target="_blank" 
                                 rel="noreferrer"
                                 className="text-slate-400 hover:text-blue-600 transition-colors"

@@ -18,7 +18,7 @@ export default function SalutationMaster() {
 
   const fetchSalutations = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/masters/salutations', {
+      const response = await fetch('/api/masters/salutations', {
         credentials: 'include'
       });
       if (response.ok) {
@@ -56,8 +56,8 @@ export default function SalutationMaster() {
     const loadingToast = toast.loading(editId ? 'Updating salutation...' : 'Adding salutation...');
     
     const url = editId 
-      ? `http://localhost:5000/api/masters/salutations/${editId}`
-      : 'http://localhost:5000/api/masters/salutations';
+      ? `/api/masters/salutations/${editId}`
+      : '/api/masters/salutations';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -89,7 +89,7 @@ export default function SalutationMaster() {
 
     const loadingToast = toast.loading('Deleting...');
     try {
-      const response = await fetch(`http://localhost:5000/api/masters/salutations/${id}`, {
+      const response = await fetch(`/api/masters/salutations/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });

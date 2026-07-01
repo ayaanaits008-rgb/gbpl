@@ -1,11 +1,11 @@
 const { Pool } = require('pg');
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 
 const pool = new Pool({
   user: process.env.DB_USER || 'postgres',
   host: process.env.DB_HOST || 'localhost',
-  database: process.env.DB_NAME || 'isp_db',
-  password: process.env.DB_PASSWORD || 'password',
+  database: process.env.DB_NAME || 'isp_database',
+  password: process.env.DB_PASSWORD || 'root',
   port: process.env.DB_PORT || 5432,
 });
 

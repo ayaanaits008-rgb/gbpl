@@ -19,7 +19,7 @@ export default function DocumentCategoryMaster() {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/masters/doc-categories', {
+      const response = await fetch('/api/masters/doc-categories', {
         credentials: 'include'
       });
       if (response.ok) {
@@ -61,8 +61,8 @@ export default function DocumentCategoryMaster() {
     const loadingToast = toast.loading(editId ? 'Updating category...' : 'Adding category...');
     
     const url = editId 
-      ? `http://localhost:5000/api/masters/doc-categories/${editId}`
-      : 'http://localhost:5000/api/masters/doc-categories';
+      ? `/api/masters/doc-categories/${editId}`
+      : '/api/masters/doc-categories';
     const method = editId ? 'PUT' : 'POST';
 
     try {
@@ -99,7 +99,7 @@ export default function DocumentCategoryMaster() {
 
     const loadingToast = toast.loading('Deleting category...');
     try {
-      const response = await fetch(`http://localhost:5000/api/masters/doc-categories/${id}`, {
+      const response = await fetch(`/api/masters/doc-categories/${id}`, {
         method: 'DELETE',
         credentials: 'include'
       });
@@ -222,7 +222,7 @@ export default function DocumentCategoryMaster() {
                           <div className="flex justify-end gap-2 items-center">
                             {cat.file_path && (
                               <a 
-                                href={`http://localhost:5000/uploads/${cat.file_path}`} 
+                                href={`/uploads/${cat.file_path}`} 
                                 target="_blank" 
                                 rel="noreferrer"
                                 className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors inline-flex items-center"
